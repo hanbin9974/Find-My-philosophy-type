@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>나의 철학 학파 찾기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ea; --paper:#fbfbf7; --ink:#1c201d; --muted:#5d665f;
+  --line:#d8dcd2; --accent:#b63a2a; --accent-soft:#f3ddd7;
+  --indigo:#2e4a63; --gold:#9a7b2d; --card:#ffffff;
+  --shadow:0 18px 45px rgba(28,32,29,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141713; --paper:#1c201c; --ink:#eceee6; --muted:#a7aea2;
+    --line:#333a33; --accent:#e0785f; --accent-soft:#3a2721;
+    --indigo:#8fb3d1; --gold:#d3b36a; --card:#20251f;
+    --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit; cursor:pointer; min-height:44px}
+h1,h2,h3,.serif{font-family:"Noto Serif KR",serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+.hero{position:relative;padding:52px 0 8px;overflow:hidden}
+.hero .cols{position:absolute;inset:0;display:flex;justify-content:space-between;pointer-events:none;opacity:.55}
+.hero .cols i{width:1px;background:linear-gradient(var(--line),transparent 85%)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:.14em}
+.kicker::before{content:"";width:34px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);line-height:1.12;margin:16px 0 18px;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:34rem;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.hero-meta{color:var(--muted);font-size:.9rem}
+.seal-stack{position:relative;height:320px}
+.seal{position:absolute;width:118px;height:118px;border-radius:14px;display:grid;place-items:center;font-family:"Noto Serif KR",serif;font-size:3rem;font-weight:900;color:#fff;box-shadow:var(--shadow)}
+.seal small{position:absolute;bottom:10px;font-size:.62rem;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.seal.s1{left:6%;top:8%;background:#4a6741;transform:rotate(-6deg)}
+.seal.s2{right:8%;top:0;background:#2e4a63;transform:rotate(5deg)}
+.seal.s3{left:22%;bottom:4%;background:#3b3f7a;transform:rotate(3deg)}
+.seal.s4{right:2%;bottom:14%;background:#232323;transform:rotate(-4deg)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:44px 0 8px}
+.how div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.how b{display:block;font-family:"Noto Serif KR",serif;font-size:1.05rem;margin-bottom:6px}
+.how span{color:var(--muted);font-size:.94rem}
+.how .num{color:var(--accent);font-weight:900;font-size:.85rem;letter-spacing:.1em}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,4vw,44px);margin-top:36px}
+[hidden]{display:none!important}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.quiz-top .step{font-weight:900;color:var(--accent);letter-spacing:.06em}
+.quiz-top .of{color:var(--muted);font-size:.92rem}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:30px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.q-cat{color:var(--indigo);font-weight:700;font-size:.88rem;letter-spacing:.1em;margin-bottom:8px}
+.q-text{font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.35;margin:0 0 26px;font-weight:700}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);display:flex;gap:14px;align-items:flex-start;transition:border-color .15s ease,background .15s ease,transform .15s ease;line-height:1.55}
+.option:hover{border-color:var(--accent);transform:translateY(-2px)}
+.option .key{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.85rem;color:var(--muted)}
+.option.selected{border-color:var(--accent);background:var(--accent-soft)}
+.option.selected .key{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.link-btn{background:none;border:none;color:var(--muted);font-weight:700;padding:10px 6px}
+.link-btn:hover{color:var(--ink)}
+.link-btn:disabled{opacity:.35;cursor:default}
+.hint{color:var(--muted);font-size:.85rem}
+.result-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.result-seal{width:132px;height:132px;border-radius:18px;display:grid;place-items:center;position:relative;font-family:"Noto Serif KR",serif;font-size:3.6rem;font-weight:900;color:#fff;transform:rotate(-3deg);box-shadow:var(--shadow)}
+.result-seal small{position:absolute;bottom:12px;font-size:.7rem;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:.14em}
+.result-head .you{color:var(--accent);font-weight:900;letter-spacing:.12em;font-size:.85rem}
+.result-head h2{font-size:clamp(2rem,5vw,3.2rem);margin:6px 0 4px;line-height:1.15}
+.result-head .en{color:var(--muted);font-weight:500}
+.code-chip{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;border:1.5px solid currentColor;font-weight:900;letter-spacing:.22em;font-size:.92rem}
+.motto{font-family:"Noto Serif KR",serif;font-size:clamp(1.15rem,2.8vw,1.5rem);font-weight:700;border-left:4px solid var(--accent);padding:6px 0 6px 18px;margin:30px 0 18px;line-height:1.5}
+.desc{font-size:1.04rem;max-width:46rem}
+.keywords{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.keywords span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:700;color:var(--indigo);background:var(--card)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.r-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.r-card h3{margin:0 0 12px;font-size:1.08rem}
+.r-card ul{margin:0;padding-left:1.15em}
+.r-card li{margin:6px 0}
+.r-card p{margin:0}
+.r-card .sub{color:var(--muted);font-size:.92rem}
+.celeb-list{display:grid;gap:12px}
+.celeb{display:flex;gap:14px;align-items:flex-start}
+.celeb .avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.05rem}
+.celeb b{display:block}
+.celeb span{color:var(--muted);font-size:.92rem;line-height:1.5;display:block}
+.bars{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.bars h3{margin:0 0 16px;font-size:1.08rem}
+.bar-row{display:grid;grid-template-columns:170px 1fr 46px;gap:12px;align-items:center;margin:9px 0;font-size:.94rem}
+.bar-row .name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .name small{color:var(--muted);font-weight:700;letter-spacing:.08em;margin-left:6px}
+.bar-track{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;width:0;transition:width .7s ease}
+.bar-row .pct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.copied{color:var(--accent);font-weight:700;font-size:.92rem}
+.share-box{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.share-box h3{margin:0 0 6px;font-size:1.08rem}
+.share-box>p{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.share-flex{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.share-canvas{width:min(320px,100%);height:auto;border-radius:14px;display:block;box-shadow:0 14px 36px rgba(0,0,0,.18);background:#111}
+.share-controls{display:grid;gap:12px;justify-items:start}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;background:var(--paper)}
+.seg button{border:none;background:transparent;color:var(--muted);font-weight:700;border-radius:999px;padding:8px 18px;min-height:40px}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.share-note{color:var(--muted);font-size:.88rem;margin:0}
+.section-head{margin:64px 0 6px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0}
+.section-head p{color:var(--muted);margin:0}
+.schools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.school-card{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.school-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.school-card .glyph{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Noto Serif KR",serif;font-size:1.5rem;font-weight:900;margin-bottom:14px}
+.school-card b{display:block;font-family:"Noto Serif KR",serif;font-size:1.12rem}
+.school-card .en{color:var(--muted);font-size:.82rem;display:block;margin-bottom:8px}
+.school-card .en em{font-style:normal;font-weight:900;letter-spacing:.14em}
+.school-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.detail{margin-top:18px}
+.detail .close-row{display:flex;justify-content:flex-end}
+footer{margin-top:64px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:22px}
+.fade-in{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr}
+  .seal-stack{height:210px;max-width:380px}
+  .seal{width:92px;height:92px;font-size:2.3rem}
+  .how{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .schools{grid-template-columns:1fr 1fr}
+  .result-head{grid-template-columns:1fr}
+  .result-seal{width:104px;height:104px;font-size:2.8rem}
+  .bar-row{grid-template-columns:146px 1fr 38px;font-size:.88rem}
+  .share-flex{grid-template-columns:1fr;justify-items:center}
+  .share-controls{justify-items:center;text-align:center}
+}
+@media (max-width:460px){.schools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-inner">
+      <div>
+        <span class="kicker">16문항 · 약 3분 · 12가지 유형</span>
+        <h1>나는 어떤<br><em>철학 학파</em>와<br>닮았을까?</h1>
+        <p class="lead">플라톤의 이상, 니체의 초인, 스토아의 절제, 도가의 무위까지. 일상의 선택 16가지를 고르면 MBTI처럼 네 글자 코드로 당신의 철학 유형을 특정해 드립니다. 같은 결의 유명인과, 인스타에 올릴 결과 카드까지 함께요.</p>
+        <div class="hero-cta">
+          <button class="btn" id="startBtn" type="button">퀴즈 시작하기</button>
+          <button class="btn ghost" id="exploreBtn" type="button">학파 먼저 둘러보기</button>
+        </div>
+        <p class="hero-meta">정답은 없습니다. 지금의 나와 가장 가까운 쪽을 고르면 됩니다.</p>
+      </div>
+      <div class="seal-stack" aria-hidden="true">
+        <div class="seal s1">道<small>WUWE · 도가</small></div>
+        <div class="seal s2">Σ<small>STOA · 스토아</small></div>
+        <div class="seal s3">理<small>PLAT · 플라톤</small></div>
+        <div class="seal s4">超<small>NIET · 니체</small></div>
+      </div>
+    </div>
+    <div class="how">
+      <div><span class="num">01</span><b>선택하기</b><span>힘든 일, 좋은 삶, 규칙처럼 삶의 장면마다 내 태도와 가까운 답을 고릅니다. 16문항이면 충분합니다.</span></div>
+      <div><span class="num">02</span><b>유형 특정하기</b><span>답변마다 12개 학파에 점수가 쌓여, 네 글자 코드와 주된 성향·함께 나타나는 성향을 보여줍니다.</span></div>
+      <div><span class="num">03</span><b>공유하고 실천하기</b><span>같은 결의 유명인, 잘 맞는 학파, 인스타용 결과 이미지와 오늘의 작은 실천까지 제안합니다.</span></div>
+    </div>
+  </header>
+
+  <section class="panel" id="quizPanel" hidden aria-live="polite">
+    <div class="quiz-top">
+      <span class="step" id="qStep">Q1</span>
+      <span class="of" id="qOf">16문항 중 1번째</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="퀴즈 진행률" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
+    <div id="qBody">
+      <div class="q-cat" id="qCat"></div>
+      <h2 class="q-text serif" id="qText"></h2>
+      <div class="options" id="qOptions"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="link-btn" id="backBtn" type="button">← 이전 질문</button>
+      <span class="hint">키보드 1–4로도 선택할 수 있어요</span>
+      <button class="link-btn" id="quitBtn" type="button">그만하기 ✕</button>
+    </div>
+  </section>
+
+  <section class="panel" id="resultPanel" hidden aria-live="polite"></section>
+
+  <div class="section-head" id="exploreHead">
+    <h2>열두 개의 학파</h2>
+    <p>카드를 누르면 각 학파의 핵심, 대표 사상가, 같은 결의 유명인을 볼 수 있습니다.</p>
+  </div>
+  <div class="schools" id="schoolGrid"></div>
+  <section class="panel detail" id="detailPanel" hidden></section>
+
+  <footer>
+    이 퀴즈는 재미와 자기 성찰을 위한 간이 진단입니다. 유명인 매칭은 공개적으로 알려진 이미지로 본 ‘닮은 결’일 뿐, 실제 사상과는 다를 수 있습니다. 학파의 사상은 훨씬 풍부하니 결과에 나온 입문서부터 천천히 읽어보세요.
+  </footer>
+</div>
+
+<script>
+var SCHOOLS = {
+  plato:{name:"플라톤주의",en:"Platonism",code:"PLAT",glyph:"理",color:"#3b3f7a",
+    tagline:"눈에 보이는 것 너머, 변하지 않는 본질을 좇는 사람",
+    motto:"“동굴 밖으로 나가 태양을 본 사람은, 다시 어둠으로 돌아가기 어렵다.” — 플라톤, 『국가』 동굴의 비유",
+    desc:"플라톤은 눈에 보이는 세계 너머에 변하지 않는 참된 실재, 이데아의 세계가 있다고 보았습니다. 그래서 이 유형은 겉모습이나 유행보다 ‘본질이 무엇인가’, ‘이상적인 모습은 어떤가’를 먼저 묻습니다. 현실에 안주하기보다 더 나은 형태를 상상하고 그쪽으로 끌어올리려는 힘이 강합니다.",
+    keywords:["이데아","본질","이상","진리 탐구"],
+    strengths:["현상 뒤의 본질과 구조를 꿰뚫어 본다","높은 이상을 세우고 방향을 제시한다","깊이 파고드는 사색과 탐구를 즐긴다"],
+    watch:"이상이 너무 높으면 현실의 사람과 일이 늘 부족해 보일 수 있어요. 동굴 안의 삶에도 나름의 가치가 있습니다.",
+    practice:"오늘 하는 일 하나를 골라 ‘가장 이상적인 모습이라면?’을 한 줄로 적어보세요. 그 한 줄이 방향을 바꿉니다.",
+    thinkers:"플라톤 · 소크라테스 · 플로티노스",
+    book:"플라톤, 『국가』 — 동굴의 비유부터 읽어보세요",
+    celebs:[["스티브 잡스","보이지 않는 완성형의 모습을 먼저 그리고, 현실을 거기에 맞추려 했던 집요함"],["레오나르도 다빈치","눈앞의 사물 너머 이상적인 형태와 원리를 평생 탐구한 태도"]],
+    match:"aristotle", clash:"epicurus"},
+  aristotle:{name:"아리스토텔레스학파",en:"Aristotelianism",code:"ARIS",glyph:"中",color:"#6b6a35",
+    tagline:"좋은 습관의 반복으로 탁월해지는 사람",
+    motto:"“우리는 반복해서 하는 행동의 산물이다. 탁월함은 행위가 아니라 습관이다.” — 아리스토텔레스에게 귀속되는 말",
+    desc:"아리스토텔레스는 행복(에우다이모니아)을 한순간의 감정이 아니라, 덕을 갖춘 삶 전체의 성취로 보았습니다. 극단을 피하는 중용, 경험을 관찰하고 분류하는 태도, 그리고 좋은 습관을 쌓아 성품을 만드는 것. 이 유형은 말보다 꾸준한 실천으로 자신을 증명합니다.",
+    keywords:["중용","습관","덕","균형"],
+    strengths:["루틴과 습관으로 꾸준히 실력을 쌓는다","극단으로 치우치지 않는 균형 감각이 있다","경험을 정리해 자기만의 체계를 만든다"],
+    watch:"균형을 지키려다 결단이 늦어질 수 있어요. 가끔은 한쪽으로 과감히 기울어야 할 때도 있습니다.",
+    practice:"되고 싶은 모습을 정하고, 오늘 딱 10분만 그 습관을 실행해보세요. 탁월함은 작은 반복에서 옵니다.",
+    thinkers:"아리스토텔레스 · 토마스 아퀴나스",
+    book:"아리스토텔레스, 『니코마코스 윤리학』 — 행복과 덕에 관한 고전",
+    celebs:[["김연아","재능을 매일의 반복 훈련으로 완성한, 습관이 만든 탁월함의 표본"],["오타니 쇼헤이","목표 설정과 루틴 관리로 유명한 자기 관리의 아이콘"]],
+    match:"confucian", clash:"nietzsche"},
+  stoic:{name:"스토아주의",en:"Stoicism",code:"STOA",glyph:"Σ",color:"#2e4a63",
+    tagline:"흔들리는 세상에서, 내 마음의 중심을 지키는 사람",
+    motto:"“우리를 괴롭히는 것은 사건 자체가 아니라, 사건에 대한 우리의 판단이다.” — 에픽테토스",
+    desc:"고대 그리스·로마에서 꽃핀 스토아주의는 통제할 수 있는 것과 없는 것을 구분하는 데서 출발합니다. 외부의 운명은 내 뜻대로 되지 않지만, 그것을 받아들이는 태도와 오늘의 행동은 온전히 내 몫이라는 것이죠. 감정을 억누르는 게 아니라, 이성으로 다스려 평정에 이르는 것이 목표입니다.",
+    keywords:["평정심","자기통제","메멘토 모리","덕"],
+    strengths:["위기 상황에서도 침착하게 우선순위를 정한다","남 탓보다 내가 할 수 있는 일에 집중한다","꾸준한 자기 수련으로 흔들림이 적다"],
+    watch:"감정을 너무 눌러두면 번아웃으로 돌아올 수 있어요. 평정은 무감각이 아니라는 점을 기억하세요.",
+    practice:"오늘 불편한 일이 생기면 종이에 두 칸을 나눠 적어보세요. 왼쪽엔 ‘내가 바꿀 수 없는 것’, 오른쪽엔 ‘지금 내가 할 수 있는 것’.",
+    thinkers:"에픽테토스 · 세네카 · 마르쿠스 아우렐리우스",
+    book:"마르쿠스 아우렐리우스, 『명상록』 — 황제가 전장에서 쓴 자기 수련의 기록",
+    celebs:[["키아누 리브스","화려한 자리에서도 차분하고 절제된 태도로 알려진 이미지"],["손흥민","결과에 일희일비하지 않고 자기 루틴을 지키는 꾸준함"]],
+    match:"buddhist", clash:"nietzsche"},
+  epicurus:{name:"에피쿠로스주의",en:"Epicureanism",code:"EPIC",glyph:"樂",color:"#b63a2a",
+    tagline:"소박한 즐거움과 좋은 친구면 충분한 사람",
+    motto:"“죽음은 우리에게 아무것도 아니다. 우리가 있을 때 죽음은 없고, 죽음이 올 때 우리는 없다.” — 에피쿠로스",
+    desc:"에피쿠로스는 쾌락주의자였지만, 그가 말한 쾌락은 방탕이 아니라 고통과 불안이 없는 상태, 즉 평온(아타락시아)이었습니다. 맛있는 음식, 좋은 친구, 두려움 없는 마음. 욕망을 줄이고 소박한 즐거움을 깊이 누리는 것이 행복의 비결이라고 보았습니다.",
+    keywords:["평온","소박한 즐거움","우정","두려움 없음"],
+    strengths:["작은 즐거움을 잘 발견하고 깊이 누린다","불필요한 욕망과 비교에서 비교적 자유롭다","사람들과의 시간을 소중히 여긴다"],
+    watch:"편안함만 좇다 보면 꼭 필요한 도전까지 피하게 될 수 있어요. 가끔은 불편함이 성장의 재료입니다.",
+    practice:"오늘 하루, 돈이 거의 들지 않는 즐거움 하나를 골라 온전히 누려보세요. 좋아하는 차 한 잔이면 충분합니다.",
+    thinkers:"에피쿠로스 · 루크레티우스",
+    book:"에피쿠로스, 「메노이케우스에게 보내는 편지」 — 짧지만 핵심이 다 담긴 글",
+    celebs:[["백종원","먹는 즐거움을 나누는 데서 행복을 찾는, 소박한 쾌락의 전도사 같은 이미지"],["아이유","소소한 일상의 감성을 노래하는, 작은 즐거움을 깊이 누리는 결"]],
+    match:"daoist", clash:"kant"},
+  existential:{name:"실존주의",en:"Existentialism",code:"EXIS",glyph:"自",color:"#5b3a6e",
+    tagline:"정해진 답은 없다, 내가 선택하고 책임지는 사람",
+    motto:"“실존은 본질에 앞선다.” — 장폴 사르트르",
+    desc:"실존주의는 인간에게 미리 정해진 본질이나 운명이 없다고 말합니다. 우리는 자유롭게 선택하며 스스로를 만들어가는 존재이고, 그 자유에는 책임이 따릅니다. 부조리한 세상 속에서도 자기만의 의미를 만들어가는 태도, 그것이 실존주의의 핵심입니다.",
+    keywords:["자유","선택","책임","의미 만들기"],
+    strengths:["남의 기준에 휘둘리지 않고 자기 길을 정한다","선택의 결과를 남 탓으로 돌리지 않는다","삶의 의미를 스스로 만들어가는 힘이 있다"],
+    watch:"모든 것을 혼자 결정하려다 지칠 수 있어요. 도움을 받는 것도 하나의 선택입니다.",
+    practice:"미뤄둔 결정 하나를 골라, ‘남들이 뭐라 할까’가 아니라 ‘나는 어떤 사람이 되고 싶은가’를 기준으로 오늘 정해보세요.",
+    thinkers:"키르케고르 · 사르트르 · 카뮈 · 보부아르",
+    book:"알베르 카뮈, 『시지프 신화』 — 부조리 앞에서도 살아가는 법",
+    celebs:[["RM (BTS)","자기 서사와 선택을 음악과 글로 풀어내는 사유형 아티스트의 이미지"],["프리다 칼로","고통 속에서도 자기만의 세계를 창조해낸 삶의 태도"]],
+    match:"nietzsche", clash:"confucian"},
+  utilitarian:{name:"공리주의",en:"Utilitarianism",code:"UTIL",glyph:"幸",color:"#9a7b2d",
+    tagline:"가장 많은 사람에게, 가장 큰 행복을 바라는 사람",
+    motto:"“최대 다수의 최대 행복이 옳고 그름의 척도이다.” — 제러미 벤담",
+    desc:"공리주의는 행동의 옳고 그름을 그 결과, 특히 사람들의 행복과 고통의 총량으로 판단합니다. 내 이익만이 아니라 영향을 받는 모두의 행복을 헤아리는 시선이죠. 현대의 정책, 의료, 동물 윤리 논의에까지 깊이 스며 있는 실용적인 철학입니다.",
+    keywords:["행복의 총량","결과","공정","실용"],
+    strengths:["감정보다 근거와 결과로 판단하려 한다","내 관점을 넘어 모두의 입장을 헤아린다","문제를 실제로 해결하는 데 관심이 많다"],
+    watch:"숫자로 셀 수 없는 가치(존엄, 약속, 권리)가 계산에서 밀려나지 않게 주의하세요.",
+    practice:"오늘 내 결정 하나가 영향을 줄 사람들을 떠올려보세요. 나 말고 누가, 얼마나 좋아지거나 힘들어질까요?",
+    thinkers:"제러미 벤담 · 존 스튜어트 밀",
+    book:"존 스튜어트 밀, 『공리주의』 — 얇지만 밀도 높은 고전",
+    celebs:[["빌 게이츠","‘가장 효과적으로 돕는 법’을 계산해 기부하는 효과적 이타주의의 상징"],["오드리 헵번","명성을 더 많은 사람을 돕는 일에 쓴 삶의 방향"]],
+    match:"confucian", clash:"existential"},
+  kant:{name:"칸트 의무론",en:"Kantian Deontology",code:"KANT",glyph:"義",color:"#33415c",
+    tagline:"결과보다 원칙, 모두에게 통하는 규칙을 지키는 사람",
+    motto:"“네 의지의 준칙이 언제나 동시에 보편적 입법의 원리가 될 수 있도록 행위하라.” — 임마누엘 칸트",
+    desc:"칸트는 행동의 옳고 그름이 결과가 아니라 동기와 원칙에 있다고 보았습니다. ‘내가 하려는 이 행동을 모두가 해도 괜찮은가’를 묻는 정언명령, 그리고 사람을 수단이 아닌 목적으로 대하라는 가르침. 이 유형은 상황 따라 흔들리지 않는 기준을 갖고 있습니다.",
+    keywords:["원칙","의무","보편성","존엄"],
+    strengths:["상황이 바뀌어도 지켜야 할 선을 지킨다","사람을 수단이 아닌 목적으로 대한다","공정하고 일관된 판단으로 신뢰를 얻는다"],
+    watch:"원칙이 경직되면 눈앞의 사람에게 오히려 차갑게 느껴질 수 있어요. 규칙의 정신을 잊지 마세요.",
+    practice:"오늘 결정 하나에 ‘모두가 이렇게 해도 괜찮을까?’를 물어보세요. 칸트식 점검은 10초면 됩니다.",
+    thinkers:"임마누엘 칸트",
+    book:"칸트, 『도덕형이상학 정초』 — 정언명령을 직접 만나보세요",
+    celebs:[["이순신","불리한 상황에서도 맡은 바 의무와 원칙을 끝까지 지킨 이미지"],["루스 베이더 긴즈버그","원칙과 논리로 평생을 관철한 법조인의 표상"]],
+    match:"confucian", clash:"daoist"},
+  nietzsche:{name:"니체주의",en:"Nietzscheanism",code:"NIET",glyph:"超",color:"#232323",
+    tagline:"남의 가치를 넘어, 자기 가치를 창조하는 사람",
+    motto:"“나를 죽이지 못하는 것은 나를 더 강하게 만든다.” — 프리드리히 니체",
+    desc:"니체는 기존의 도덕과 관습을 의심하고, 스스로 가치를 창조하는 ‘초인’을 말했습니다. 고통을 피하는 게 아니라 삶의 일부로 끌어안고, 자기 운명을 사랑하는 것(아모르 파티). 이 유형은 틀에 갇히는 것을 싫어하고, 자기만의 방식으로 강해지려 합니다.",
+    keywords:["초인","가치 창조","아모르 파티","자기 극복"],
+    strengths:["관습과 남의 시선에 쉽게 굴복하지 않는다","시련을 성장의 재료로 바꾸는 힘이 있다","자기만의 스타일과 가치를 만들어간다"],
+    watch:"강해지려는 마음이 타인을 깎아내리는 방향으로 흐르지 않게 하세요. 진짜 힘은 창조에서 옵니다.",
+    practice:"오늘 ‘원래 다들 그렇게 해’라는 말에 한 번만 ‘정말?’이라고 되물어보세요. 그 질문이 시작입니다.",
+    thinkers:"프리드리히 니체",
+    book:"니체, 『차라투스트라는 이렇게 말했다』 — 천천히, 곱씹으며 읽기 좋은 책",
+    celebs:[["프레디 머큐리","남의 틀을 깨고 무대 위에서 자기 세계를 창조한 아티스트"],["G-DRAGON","유행을 따르기보다 자기 스타일로 판을 바꾸는 이미지"]],
+    match:"existential", clash:"confucian"},
+  daoist:{name:"도가",en:"Daoism",code:"WUWE",glyph:"道",color:"#4a6741",
+    tagline:"애쓰지 않아도 길은 열린다, 무위자연의 사람",
+    motto:"“도가도 비상도(道可道 非常道) — 말로 할 수 있는 도는 참된 도가 아니다.” — 『도덕경』",
+    desc:"노자와 장자의 도가는 억지로 거스르지 않고 자연의 흐름(도)에 맡기는 삶을 말합니다. 비움으로써 채워지고, 낮춤으로써 높아지는 역설의 지혜죠. 경쟁과 과잉의 시대에 ‘덜 애쓰는 법’을 가르치는 오래된 처방입니다.",
+    keywords:["무위자연","비움","흐름","역설"],
+    strengths:["집착을 내려놓고 상황을 유연하게 받아들인다","비교와 경쟁에서 한발 물러설 줄 안다","말보다 침묵과 여백의 힘을 안다"],
+    watch:"흐름에 맡기는 것과 방관은 달라요. 꼭 붙잡아야 할 순간에는 단호함도 필요합니다.",
+    practice:"오늘 일정 하나를 비워보세요. 계획 없는 30분 산책처럼, 비어 있는 시간이 주는 여유를 느껴보세요.",
+    thinkers:"노자 · 장자",
+    book:"노자, 『도덕경』 — 하루에 한 장씩 천천히 읽기 좋은 책",
+    celebs:[["이효리","도시의 속도를 내려놓고 자연스러운 삶을 택한 이미지"],["밥 로스","‘실수는 행복한 우연’이라며 흐름에 맡기는 그림 선생님"]],
+    match:"buddhist", clash:"kant"},
+  confucian:{name:"유가",en:"Confucianism",code:"CONF",glyph:"仁",color:"#8a4b2a",
+    tagline:"사람답게, 함께 잘 살아가는 길을 걷는 사람",
+    motto:"“수신제가치국평천하 — 먼저 자신을 닦고, 집안을 바로잡고, 세상을 편안케 하라.” — 『대학』",
+    desc:"공자에서 시작된 유가는 인(仁), 즉 사람을 아끼는 마음을 중심에 둡니다. 배움으로 자신을 닦고, 가족과 이웃과의 관계 속에서 예의를 갖추며, 공동체가 함께 번영하는 삶. 개인의 수양과 사회적 책임을 하나로 잇는 철학입니다.",
+    keywords:["인(仁)","예의","배움","공동체"],
+    strengths:["관계를 소중히 여기고 신뢰를 쌓는다","배움과 자기 수양을 꾸준히 이어간다","공동체를 위한 책임감이 강하다"],
+    watch:"체면과 역할에 얽매여 정작 내 마음을 놓치지 않게 조심하세요. 인(仁)은 나 자신에게도 향해야 합니다.",
+    practice:"오늘 고마운 사람 한 명에게 짧게라도 마음을 전해보세요. 관계는 작은 예의에서 단단해집니다.",
+    thinkers:"공자 · 맹자 · 순자",
+    book:"『논어』 — 공자와 제자들의 대화, 한 구절씩 읽기 좋습니다",
+    celebs:[["유재석","배려와 예의로 관계를 지키는, 국민 MC의 이미지 그 자체"],["오프라 윈프리","사람과의 연결과 멘토링으로 영향력을 만든 삶"]],
+    match:"aristotle", clash:"existential"},
+  buddhist:{name:"불교 철학",en:"Buddhist Philosophy",code:"BUDD",glyph:"空",color:"#7a5c2e",
+    tagline:"모든 것은 인연 따라 변한다는 것을 아는 사람",
+    motto:"“이것이 있으므로 저것이 있고, 이것이 생기므로 저것이 생긴다.” — 연기법",
+    desc:"불교 철학은 고통의 원인을 집착에서 찾습니다. 모든 것은 고정된 실체 없이 인연 따라 변하는데(무상·연기), 변하지 않기를 바라는 마음이 괴로움을 만들죠. 집착을 내려놓을 때 찾아오는 고요와 자비가 이 철학의 지향점입니다.",
+    keywords:["연기","무상","집착 내려놓기","자비"],
+    strengths:["변화를 자연스럽게 받아들이는 힘이 있다","내 고집을 알아차리고 한발 물러설 줄 안다","타인의 고통에 공감하는 마음이 깊다"],
+    watch:"내려놓음이 무관심으로 흐르지 않게 하세요. 불교의 내려놓음은 자비와 함께 갑니다.",
+    practice:"오늘 5분만 앉아 호흡에 집중해보세요. 생각이 떠오르면 판단하지 말고, 흘러가게 두는 연습입니다.",
+    thinkers:"붓다 · 나가르주나 · 원효",
+    book:"『숫타니파타』 — 초기 불교의 가르침을 담은 가장 오래된 경전 중 하나",
+    celebs:[["달라이 라마","집착을 내려놓은 자비와 유머로 세계에 알려진 이미지"],["법정 스님","‘무소유’로 비움의 삶을 실천한 우리 시대의 스승"]],
+    match:"daoist", clash:"nietzsche"},
+  skeptic:{name:"회의주의",en:"Skepticism",code:"SKEP",glyph:"疑",color:"#3d5a5a",
+    tagline:"확신하기 전에 한 번 더 의심하는 사람",
+    motto:"“판단을 유보하라(에포케). 성급한 확신이 마음의 평화를 깨뜨린다.” — 피론주의",
+    desc:"회의주의는 어떤 주장도 쉽게 받아들이지 않고 근거를 따져 묻는 태도입니다. 고대 피론주의자들은 판단을 유보함으로써 오히려 마음의 평온에 이른다고 보았죠. 가짜뉴스와 확증편향의 시대에, 회의주의는 가장 실용적인 사고 도구이기도 합니다.",
+    keywords:["의심","근거","판단 유보","열린 마음"],
+    strengths:["정보를 곧이곧대로 믿지 않고 출처를 확인한다","반대 의견도 일단 들어볼 줄 안다","성급한 결론으로 일을 그르치는 일이 적다"],
+    watch:"의심이 길어지면 결정의 때를 놓칠 수 있어요. 충분한 근거가 모이면 일단 움직이는 용기도 필요합니다.",
+    practice:"오늘 접한 주장 하나를 골라 ‘이 근거는 무엇인가, 반대 근거는 없는가’를 3분만 따져보세요.",
+    thinkers:"피론 · 섹스투스 엠피리쿠스 · 몽테뉴",
+    book:"몽테뉴, 『수상록』 — ‘나는 무엇을 아는가’라는 물음의 고전",
+    celebs:[["봉준호","사회를 당연하게 보지 않고 의심의 눈으로 파고드는 감독의 시선"],["칼 세이건","‘특별한 주장에는 특별한 증거가 필요하다’는 과학적 회의의 상징"]],
+    match:"existential", clash:"plato"}
+};
+var ORDER = ["plato","aristotle","stoic","epicurus","existential","utilitarian","kant","nietzsche","daoist","confucian","buddhist","skeptic"];
+
+/* 각 선택지: [텍스트, 주 학파(2점), 보조 학파(1점)] — 16문항, 학파별 등장 횟수 균형 조정 */
+var QUESTIONS = [
+ {cat:"힘든 일이 생겼을 때", q:"예상 못 한 불운이 닥쳤습니다. 당신의 첫 반응은?", options:[
+   ["바꿀 수 없는 건 받아들이고, 내 반응부터 다잡는다","stoic","buddhist"],
+   ["일단 잘 먹고, 좋아하는 사람들과 시간을 보내며 회복한다","epicurus","daoist"],
+   ["이 일을 겪은 뒤 어떤 사람이 될지는 내가 정한다","existential","stoic"],
+   ["성급히 의미를 붙이지 않고, 사실부터 차분히 확인한다","skeptic","utilitarian"]]},
+ {cat:"좋은 삶이란", q:"다음 중 ‘잘 산 인생’에 가장 가까운 모습은?", options:[
+   ["가까운 사람들과 신뢰를 쌓고 내 역할을 다하는 삶","confucian","utilitarian"],
+   ["억지로 애쓰지 않고 흐름에 맡기는 삶","daoist","buddhist"],
+   ["나와 주변 사람들의 행복 총량이 커지는 삶","utilitarian","confucian"],
+   ["이상에 가까운 모습을 향해 끊임없이 다가가는 삶","plato","aristotle"]]},
+ {cat:"친구의 고민", q:"친구가 힘든 고민을 털어놓습니다. 당신은?", options:[
+   ["고통의 뿌리가 어디 있는지 함께 들여다본다","buddhist","skeptic"],
+   ["상대의 처지와 관계를 생각해 예의 있게 조언한다","confucian","utilitarian"],
+   ["통제할 수 있는 것과 없는 것을 나눠보자고 한다","stoic","existential"],
+   ["남의 답 말고, 진짜 원하는 선택이 뭔지 묻는다","existential","epicurus"]]},
+ {cat:"규칙을 대하는 태도", q:"규칙과 관습에 대한 당신의 생각은?", options:[
+   ["모두에게 이로운 결과가 나오는지가 기준이다","utilitarian","confucian"],
+   ["당연해 보이는 규칙일수록 근거를 의심해본다","skeptic","existential"],
+   ["규칙에 얽매이기보다 자연스러운 흐름을 따른다","daoist","epicurus"],
+   ["결과가 어떻든, 모두가 지켜야 할 원칙이 있다","kant","plato"]]},
+ {cat:"유한함에 대하여", q:"삶이 유한하다는 사실, 어떻게 받아들이나요?", options:[
+   ["죽음을 두려워하느라 오늘의 즐거움을 놓치지 않는다","epicurus","daoist"],
+   ["모든 것은 변한다는 사실을 받아들이면 오히려 가벼워진다","buddhist","stoic"],
+   ["끝이 있기에 지금의 선택이 더 내 것이 된다","existential","skeptic"],
+   ["언젠가 끝난다는 생각으로 오늘 할 일을 미루지 않는다","stoic","aristotle"]]},
+ {cat:"성공의 기준", q:"당신에게 ‘성공’이란 무엇인가요?", options:[
+   ["내 일이 얼마나 많은 사람에게 도움이 됐는가","utilitarian","buddhist"],
+   ["좋은 습관을 쌓아 실력과 성품이 함께 자라는 것","aristotle","confucian"],
+   ["남과 비교하지 않고 내 속도대로 사는 것","daoist","epicurus"],
+   ["남의 기준을 넘어 내 가치를 세상에 새기는 것","nietzsche","existential"]]},
+ {cat:"갈등 상황에서", q:"의견이 크게 부딪히는 상황, 당신의 방식은?", options:[
+   ["감정에 휘둘리지 않고 이성적으로 대응한다","stoic","kant"],
+   ["양쪽 모두에게 가장 덜 해롭고 이로운 안을 찾는다","utilitarian","confucian"],
+   ["내 고집이 어디서 왔는지 먼저 살핀다","buddhist","daoist"],
+   ["불편하더라도 원칙에 맞는 쪽을 택한다","kant","stoic"]]},
+ {cat:"진리와 앎", q:"무언가를 ‘안다’고 할 때, 가장 믿음이 가는 것은?", options:[
+   ["확신할수록 반대 근거도 찾아본 뒤의 판단","skeptic","utilitarian"],
+   ["겉모습 너머 변하지 않는 본질을 파악한 것","plato","skeptic"],
+   ["직접 관찰하고 경험을 분류해 정리한 것","aristotle","skeptic"],
+   ["말로 다 담을 수 없는 것이 있다는 깨달음","daoist","buddhist"]]},
+ {cat:"주말의 풍경", q:"가장 이상적인 주말 하루는?", options:[
+   ["계획 없이 산책하고, 바람 가는 대로 쉰다","daoist","buddhist"],
+   ["맛있는 음식, 좋은 음악, 편한 친구들과의 시간","epicurus","confucian"],
+   ["조용히 앉아 호흡하며 마음을 비운다","buddhist","stoic"],
+   ["몸을 쓰고 한계를 넘는 새로운 도전에 나선다","nietzsche","existential"]]},
+ {cat:"사회 문제 앞에서", q:"사회적 문제를 마주했을 때 당신의 태도는?", options:[
+   ["가장 많은 사람의 고통을 줄이는 해결책이 우선이다","utilitarian","buddhist"],
+   ["방관하지 않고 내 자리에서 행동으로 선택한다","existential","nietzsche"],
+   ["한쪽 주장만 듣지 않고 양쪽 근거를 비교한다","skeptic","utilitarian"],
+   ["사람을 수단으로 삼는 정책은 결과가 좋아도 안 된다","kant","utilitarian"]]},
+ {cat:"나는 누구인가", q:"‘나’라는 존재를 가장 잘 설명하는 문장은?", options:[
+   ["정해진 답 없이, 선택으로 만들어가는 존재","existential","skeptic"],
+   ["고정된 ‘나’는 없고 인연 따라 변하는 존재","buddhist","daoist"],
+   ["스스로의 가치를 창조하며 강해지는 존재","nietzsche","existential"],
+   ["보이는 모습 너머, 진짜 본질을 가진 존재","plato","aristotle"]]},
+ {cat:"신념의 한 문장", q:"삶의 신념으로 삼고 싶은 한 문장은?", options:[
+   ["“흔들려도, 다시 중심으로 돌아오면 된다”","stoic","buddhist"],
+   ["“모른다는 것을 아는 데서 시작하자”","skeptic","existential"],
+   ["“모두에게 통하는 원칙을 지켜라”","kant","plato"],
+   ["“애쓰지 않아도, 길은 열린다”","daoist","epicurus"]]},
+ {cat:"배움의 방식", q:"새로운 것을 배울 때 당신에게 맞는 방식은?", options:[
+   ["좋은 스승과 동료 곁에서 예의를 갖추며 배운다","confucian","aristotle"],
+   ["매일 조금씩 반복해 몸에 배게 만든다","aristotle","stoic"],
+   ["이상적인 완성형을 먼저 그리고 거꾸로 설계한다","plato","nietzsche"],
+   ["즐겁지 않으면 오래 못 간다, 재미부터 찾는다","epicurus","daoist"]]},
+ {cat:"욕망과 돈", q:"돈과 욕망을 대하는 당신의 태도는?", options:[
+   ["체면을 지키고 주변을 챙길 만큼이면 족하다","confucian","utilitarian"],
+   ["욕망은 억누를 게 아니라 더 큰 창조의 연료다","nietzsche","existential"],
+   ["돈으로 살 수 없는 것, 사람의 존엄이 먼저다","kant","plato"],
+   ["모자라지도 넘치지도 않게, 중용을 지킨다","aristotle","daoist"]]},
+ {cat:"회복의 시간", q:"지쳤을 때 당신을 회복시키는 것은?", options:[
+   ["맛있는 것 먹고 푹 쉬는, 몸의 즐거움","epicurus","daoist"],
+   ["조용히 사색하며 이상과 방향을 다시 그리는 시간","plato","stoic"],
+   ["가까운 사람들과 밥 먹고 이야기 나누는 시간","confucian","epicurus"],
+   ["하루를 돌아보며 마음을 정리하는 기록","stoic","buddhist"]]},
+ {cat:"기억되고 싶은 모습", q:"어떤 사람으로 기억되고 싶나요?", options:[
+   ["꾸준한 습관으로 탁월함에 이른 사람","aristotle","kant"],
+   ["자기만의 가치를 세상에 남긴 사람","nietzsche","existential"],
+   ["많은 사람의 삶을 실제로 낫게 만든 사람","utilitarian","confucian"],
+   ["집착 없이 가볍고 자비로웠던 사람","buddhist","daoist"]]}
+];
+
+var answers = new Array(QUESTIONS.length).fill(-1);
+var current = 0;
+var quizPanel = document.getElementById('quizPanel');
+var resultPanel = document.getElementById('resultPanel');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function startQuiz(){
+  answers = new Array(QUESTIONS.length).fill(-1);
+  current = 0;
+  resultPanel.hidden = true;
+  quizPanel.hidden = false;
+  renderQuestion();
+  quizPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderQuestion(){
+  var item = QUESTIONS[current];
+  document.getElementById('qStep').textContent = 'Q' + (current+1);
+  document.getElementById('qOf').textContent = QUESTIONS.length + '문항 중 ' + (current+1) + '번째';
+  document.getElementById('progressFill').style.width = Math.round(current / QUESTIONS.length * 100) + '%';
+  var bar = document.getElementById('progressBar');
+  bar.setAttribute('aria-valuemax', QUESTIONS.length);
+  bar.setAttribute('aria-valuenow', current);
+  document.getElementById('qCat').textContent = item.cat;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('backBtn').disabled = current === 0;
+  var box = document.getElementById('qOptions');
+  box.innerHTML = '';
+  item.options.forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option' + (answers[current] === i ? ' selected' : '');
+    b.innerHTML = '<span class="key">' + (i+1) + '</span><span>' + esc(opt[0]) + '</span>';
+    b.addEventListener('click', function(){ choose(i); });
+    box.appendChild(b);
+  });
+  var body = document.getElementById('qBody');
+  body.classList.remove('fade-in'); void body.offsetWidth; body.classList.add('fade-in');
+}
+var advancing = false;
+function choose(i){
+  if(advancing) return;
+  advancing = true;
+  answers[current] = i;
+  document.querySelectorAll('#qOptions .option').forEach(function(el, idx){
+    el.classList.toggle('selected', idx === i);
+  });
+  setTimeout(function(){
+    advancing = false;
+    if(current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+    else { showResult(); }
+  }, 220);
+}
+document.getElementById('backBtn').addEventListener('click', function(){
+  if(current > 0){ current--; renderQuestion(); }
+});
+document.getElementById('quitBtn').addEventListener('click', function(){
+  answers = new Array(QUESTIONS.length).fill(-1);
+  current = 0;
+  quizPanel.hidden = true;
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+document.addEventListener('keydown', function(e){
+  if(quizPanel.hidden) return;
+  var n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4) choose(n - 1);
+});
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('exploreBtn').addEventListener('click', function(){
+  document.getElementById('exploreHead').scrollIntoView({behavior:'smooth'});
+});
+
+function computeScores(){
+  var scores = {};
+  ORDER.forEach(function(k){ scores[k] = 0; });
+  answers.forEach(function(a, qi){
+    if(a < 0) return;
+    var opt = QUESTIONS[qi].options[a];
+    scores[opt[1]] += 2;
+    scores[opt[2]] += 1;
+  });
+  return scores;
+}
+function celebHTML(s){
+  return '<div class="celeb-list">' + s.celebs.map(function(c){
+    return '<div class="celeb"><span class="avatar" style="background:' + s.color + '">' +
+      esc(c[0].charAt(0)) + '</span><div><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div></div>';
+  }).join('') + '</div>';
+}
+function schoolDetailHTML(key){
+  var s = SCHOOLS[key];
+  var html = '';
+  html += '<div class="result-head">';
+  html += '<div class="result-seal" style="background:' + s.color + '">' + s.glyph + '<small>' + s.code + '</small></div>';
+  html += '<div><div class="you">당신의 학파</div><h2>' + s.name + '</h2>';
+  html += '<div class="en">' + s.en + ' · ' + s.tagline + '</div>';
+  html += '<span class="code-chip" style="color:' + s.color + '">' + s.code + ' 형</span></div></div>';
+  html += '<p class="motto">' + esc(s.motto) + '</p>';
+  html += '<p class="desc">' + esc(s.desc) + '</p>';
+  html += '<div class="keywords">' + s.keywords.map(function(k){return '<span>#'+esc(k)+'</span>'}).join('') + '</div>';
+  html += '<div class="result-grid">';
+  html += '<div class="r-card"><h3>이런 강점이 있어요</h3><ul>' +
+    s.strengths.map(function(t){return '<li>'+esc(t)+'</li>'}).join('') + '</ul></div>';
+  html += '<div class="r-card"><h3>같은 결의 유명인</h3>' + celebHTML(s) +
+    '<p class="sub" style="margin-top:12px">공개적으로 알려진 이미지로 본 닮은 결입니다.</p></div>';
+  html += '<div class="r-card"><h3>조심하면 좋은 점</h3><p>' + esc(s.watch) + '</p></div>';
+  html += '<div class="r-card"><h3>오늘의 작은 실천</h3><p>' + esc(s.practice) + '</p></div>';
+  html += '<div class="r-card"><h3>대표 사상가와 입문서</h3><p><b>' + esc(s.thinkers) + '</b></p>' +
+    '<p class="sub" style="margin-top:8px">' + esc(s.book) + '</p></div>';
+  var m = SCHOOLS[s.match], c = SCHOOLS[s.clash];
+  html += '<div class="r-card"><h3>학파 궁합</h3>' +
+    '<p><b>잘 맞는 학파 · ' + m.name + ' (' + m.code + ')</b></p>' +
+    '<p class="sub" style="margin:4px 0 12px">' + esc(m.tagline) + ' — 서로의 빈틈을 채워주는 조합입니다.</p>' +
+    '<p><b>부딪히기 쉬운 학파 · ' + c.name + ' (' + c.code + ')</b></p>' +
+    '<p class="sub" style="margin-top:4px">' + esc(c.tagline) + ' — 가치의 우선순위가 달라 토론이 뜨거워지는 조합입니다.</p></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- 인스타용 결과 카드 (캔버스) ---------- */
+var shareState = { key:null, second:null, ratio:'feed' };
+function wrapText(ctx, text, maxWidth){
+  var words = text.split(' '), lines = [], line = '';
+  words.forEach(function(w){
+    var test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+function drawShareCard(){
+  var canvas = document.getElementById('shareCanvas');
+  if(!canvas || !shareState.key) return;
+  var s = SCHOOLS[shareState.key];
+  var W = 1080, H = shareState.ratio === 'story' ? 1920 : 1350;
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = s.color; ctx.fillRect(0,0,W,H);
+  var grad = ctx.createLinearGradient(0, H*0.45, 0, H);
+  grad.addColorStop(0,'rgba(0,0,0,0)'); grad.addColorStop(1,'rgba(0,0,0,0.38)');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(48,48,W-96,H-96);
+  var cx = W/2, cy = H/2;
+  ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+  ctx.font = '700 40px "Noto Sans KR", sans-serif';
+  ctx.globalAlpha = 0.85;
+  ctx.fillText('나 의 철 학 학 파', cx, 170);
+  ctx.globalAlpha = 1;
+  var gy = cy - (shareState.ratio === 'story' ? 340 : 310);
+  ctx.beginPath(); ctx.arc(cx, gy, 118, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 128px "Noto Serif KR", serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(s.glyph, cx, gy + 8);
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '900 190px "Noto Sans KR", sans-serif';
+  try{ ctx.letterSpacing = '18px'; }catch(e){}
+  ctx.fillText(s.code, cx, cy + 50);
+  try{ ctx.letterSpacing = '0px'; }catch(e){}
+  ctx.font = '900 96px "Noto Serif KR", serif';
+  ctx.fillText(s.name, cx, cy + 195);
+  ctx.fillRect(cx - 60, cy + 243, 120, 5);
+  ctx.font = '500 46px "Noto Sans KR", sans-serif';
+  ctx.globalAlpha = 0.92;
+  wrapText(ctx, s.tagline, W - 260).forEach(function(ln, i){
+    ctx.fillText(ln, cx, cy + 335 + i*66);
+  });
+  ctx.globalAlpha = 1;
+  ctx.font = '700 36px "Noto Sans KR", sans-serif';
+  ctx.globalAlpha = 0.8;
+  var foot = '철학 학파 찾기';
+  if(shareState.second){
+    var s2 = SCHOOLS[shareState.second];
+    foot += '  ·  함께 나타난 성향 ' + s2.code + ' ' + s2.name;
+  }
+  ctx.fillText(foot, cx, H - 130);
+  ctx.globalAlpha = 1;
+}
+function downloadShareCard(){
+  var canvas = document.getElementById('shareCanvas');
+  var s = SCHOOLS[shareState.key];
+  var name = 'philosophy-' + s.code + '-' + (shareState.ratio === 'story' ? 'story-9x16' : 'feed-4x5') + '.png';
+  function save(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    var msg = document.getElementById('shareMsg');
+    if(msg) msg.textContent = '이미지가 저장됐어요. 인스타그램에 올려보세요.';
+  }
+  if(canvas.toBlob){ canvas.toBlob(save, 'image/png'); }
+  else{
+    var a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png'); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+}
+
+function showResult(){
+  var scores = computeScores();
+  var ranked = ORDER.slice().sort(function(a,b){ return scores[b] - scores[a]; });
+  var top = ranked[0], second = ranked[1];
+  var total = ORDER.reduce(function(sum,k){ return sum + scores[k]; }, 0) || 1;
+  shareState.key = top; shareState.second = second; shareState.ratio = 'feed';
+
+  var html = schoolDetailHTML(top);
+  var s2 = SCHOOLS[second];
+  html += '<div class="r-card" style="margin-top:14px"><h3>함께 나타난 성향 — ' + s2.name + ' (' + s2.code + ')</h3>' +
+    '<p>' + esc(s2.tagline) + '. 주된 성향인 ' + SCHOOLS[top].name + '에 ' + s2.name +
+    '의 시선이 더해지면, 상황에 따라 두 철학을 오가며 균형을 잡는 타입입니다. ' +
+    esc(s2.book) + '도 함께 읽어보세요.</p></div>';
+
+  html += '<div class="bars"><h3>학파별 성향 분포</h3>';
+  ranked.forEach(function(k){
+    var pct = Math.round(scores[k] / total * 100);
+    var rel = scores[top] ? Math.round(scores[k] / scores[top] * 100) : 0;
+    html += '<div class="bar-row"><span class="name">' + SCHOOLS[k].name + '<small>' + SCHOOLS[k].code + '</small></span>' +
+      '<span class="bar-track"><span class="bar-fill" data-w="' + rel + '" style="background:' + SCHOOLS[k].color + ';display:block"></span></span>' +
+      '<span class="pct">' + pct + '%</span></div>';
+  });
+  html += '</div>';
+
+  html += '<div class="share-box"><h3>인스타그램용 결과 카드</h3>' +
+    '<p>어떤 학파인지 한눈에 보이는 모던한 이미지입니다. 저장해서 피드나 스토리에 올려보세요.</p>' +
+    '<div class="share-flex">' +
+      '<canvas class="share-canvas" id="shareCanvas" width="1080" height="1350" role="img" aria-label="결과 카드 미리보기"></canvas>' +
+      '<div class="share-controls">' +
+        '<div class="seg" role="group" aria-label="이미지 비율 선택">' +
+          '<button type="button" id="ratioFeed" class="on">피드 4:5</button>' +
+          '<button type="button" id="ratioStory">스토리 9:16</button>' +
+        '</div>' +
+        '<button class="btn" id="downloadBtn" type="button">이미지 저장하기 (PNG)</button>' +
+        '<p class="share-note">피드용 1080×1350, 스토리용 1080×1920 해상도로 저장됩니다.</p>' +
+        '<span class="copied" id="shareMsg" role="status"></span>' +
+      '</div>' +
+    '</div></div>';
+
+  html += '<div class="result-actions">' +
+    '<button class="btn ghost" id="copyBtn" type="button">결과 텍스트 복사</button>' +
+    '<button class="btn ghost" id="retryBtn" type="button">다시 해보기</button>' +
+    '<span class="copied" id="copyMsg" role="status"></span></div>';
+
+  quizPanel.hidden = true;
+  resultPanel.innerHTML = html;
+  resultPanel.hidden = false;
+  resultPanel.classList.remove('fade-in'); void resultPanel.offsetWidth; resultPanel.classList.add('fade-in');
+  resultPanel.scrollIntoView({behavior:'smooth',block:'start'});
+
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.bar-fill').forEach(function(el){
+      el.style.width = el.getAttribute('data-w') + '%';
+    });
+  });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(drawShareCard); }
+  drawShareCard();
+
+  function setRatio(r){
+    shareState.ratio = r;
+    document.getElementById('ratioFeed').classList.toggle('on', r === 'feed');
+    document.getElementById('ratioStory').classList.toggle('on', r === 'story');
+    drawShareCard();
+  }
+  document.getElementById('ratioFeed').addEventListener('click', function(){ setRatio('feed'); });
+  document.getElementById('ratioStory').addEventListener('click', function(){ setRatio('story'); });
+  document.getElementById('downloadBtn').addEventListener('click', downloadShareCard);
+  document.getElementById('retryBtn').addEventListener('click', startQuiz);
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var s = SCHOOLS[top];
+    var text = '나의 철학 학파는 「' + s.name + '」 (' + s.code + '형)\n' + s.tagline + '\n' + s.motto +
+      '\n같은 결의 유명인: ' + s.celebs.map(function(c){return c[0]}).join(', ') +
+      '\n함께 나타난 성향: ' + s2.name + ' (' + s2.code + ')' +
+      '\n입문서: ' + s.book;
+    var msg = document.getElementById('copyMsg');
+    function done(){ msg.textContent = '복사됐어요. 원하는 곳에 붙여넣어 공유하세요.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ msg.textContent = '복사에 실패했어요. 결과 카드를 저장해 보세요.'; }
+      document.body.removeChild(ta);
+    }
+  });
+}
+
+/* ---------- explore grid ---------- */
+var grid = document.getElementById('schoolGrid');
+var detailPanel = document.getElementById('detailPanel');
+ORDER.forEach(function(key){
+  var s = SCHOOLS[key];
+  var card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'school-card';
+  card.innerHTML = '<span class="glyph" style="background:' + s.color + '">' + s.glyph + '</span>' +
+    '<b>' + s.name + '</b><span class="en"><em>' + s.code + '</em> · ' + s.en + '</span><p>' + esc(s.tagline) + '</p>';
+  card.addEventListener('click', function(){
+    var html = '<div class="close-row"><button class="link-btn" id="detailClose" type="button">닫기 ✕</button></div>';
+    html += schoolDetailHTML(key).replace('당신의 학파','학파 소개');
+    html += '<div class="result-actions"><button class="btn" id="detailStart" type="button">퀴즈로 내 학파 찾기</button></div>';
+    detailPanel.innerHTML = html;
+    detailPanel.hidden = false;
+    detailPanel.classList.remove('fade-in'); void detailPanel.offsetWidth; detailPanel.classList.add('fade-in');
+    detailPanel.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('detailClose').addEventListener('click', function(){ detailPanel.hidden = true; });
+    document.getElementById('detailStart').addEventListener('click', startQuiz);
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
