@@ -1,0 +1,1 @@
+# Find-My-philosophy-type
