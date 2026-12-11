@@ -632,6 +632,9 @@ function drawShareCard(){
     foot += '  ·  함께 나타난 성향 ' + s2.code + ' ' + s2.name;
   }
   ctx.fillText(foot, cx, H - 130);
+  ctx.font = '500 32px "Noto Sans KR", sans-serif';
+  ctx.globalAlpha = 0.85;
+  ctx.fillText('hanbin9974.github.io/Find-My-philosophy-type/', cx, H - 72);
   ctx.globalAlpha = 1;
 }
 function downloadShareCard(){
@@ -646,7 +649,7 @@ function downloadShareCard(){
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     var msg = document.getElementById('shareMsg');
-    if(msg) msg.textContent = '이미지가 저장됐어요. 인스타그램에 올려보세요.';
+    if(msg) msg.textContent = '이미지가 저장됐어요. 이미지 하단에 퀴즈 링크가 들어 있습니다. 인스타그램에 올릴 때는 링크를 프로필 bio나 스토리 링크 스티커에 붙여주세요.';
   }
   if(canvas.toBlob){ canvas.toBlob(save, 'image/png'); }
   else{
@@ -681,7 +684,7 @@ function showResult(){
   html += '</div>';
 
   html += '<div class="share-box"><h3>인스타그램용 결과 카드</h3>' +
-    '<p>어떤 학파인지 한눈에 보이는 모던한 이미지입니다. 저장해서 피드나 스토리에 올려보세요.</p>' +
+    '<p>어떤 학파인지 한눈에 보이는 모던한 이미지입니다. 이미지 하단에 퀴즈 링크가 들어가 있어, 보는 사람도 주소를 보고 직접 해볼 수 있습니다. 인스타그램 피드 본문 링크는 클릭이 안 되니, 링크는 프로필 bio나 스토리 링크 스티커에 붙여주세요.</p>' +
     '<div class="share-flex">' +
       '<canvas class="share-canvas" id="shareCanvas" width="1080" height="1350" role="img" aria-label="결과 카드 미리보기"></canvas>' +
       '<div class="share-controls">' +
@@ -690,7 +693,8 @@ function showResult(){
           '<button type="button" id="ratioStory">스토리 9:16</button>' +
         '</div>' +
         '<button class="btn" id="downloadBtn" type="button">이미지 저장하기 (PNG)</button>' +
-        '<p class="share-note">피드용 1080×1350, 스토리용 1080×1920 해상도로 저장됩니다.</p>' +
+        '<button class="btn ghost" id="copyLinkBtn" type="button">퀴즈 링크 복사</button>' +
+        '<p class="share-note">피드용 1080×1350, 스토리용 1080×1920 해상도로 저장됩니다. 복사한 링크: hanbin9974.github.io/Find-My-philosophy-type/</p>' +
         '<span class="copied" id="shareMsg" role="status"></span>' +
       '</div>' +
     '</div></div>';
@@ -723,13 +727,22 @@ function showResult(){
   document.getElementById('ratioFeed').addEventListener('click', function(){ setRatio('feed'); });
   document.getElementById('ratioStory').addEventListener('click', function(){ setRatio('story'); });
   document.getElementById('downloadBtn').addEventListener('click', downloadShareCard);
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var link = 'https://hanbin9974.github.io/Find-My-philosophy-type/';
+    var msg = document.getElementById('shareMsg');
+    function done(){ msg.textContent = '링크가 복사됐어요. 인스타 프로필 bio나 스토리 링크 스티커에 붙여넣으세요.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, function(){ msg.textContent = '복사에 실패했어요. 링크: ' + link; });
+    } else { msg.textContent = '링크: ' + link; }
+  });
   document.getElementById('retryBtn').addEventListener('click', startQuiz);
   document.getElementById('copyBtn').addEventListener('click', function(){
     var s = SCHOOLS[top];
     var text = '나의 철학 학파는 「' + s.name + '」 (' + s.code + '형)\n' + s.tagline + '\n' + s.motto +
       '\n같은 결의 유명인: ' + s.celebs.map(function(c){return c[0]}).join(', ') +
       '\n함께 나타난 성향: ' + s2.name + ' (' + s2.code + ')' +
-      '\n입문서: ' + s.book;
+      '\n입문서: ' + s.book +
+      '\n퀴즈 해보기: https://hanbin9974.github.io/Find-My-philosophy-type/';
     var msg = document.getElementById('copyMsg');
     function done(){ msg.textContent = '복사됐어요. 원하는 곳에 붙여넣어 공유하세요.'; }
     if(navigator.clipboard && navigator.clipboard.writeText){
