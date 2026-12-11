@@ -269,6 +269,92 @@ footer{margin-top:60px;color:var(--muted);font-size:.9rem;border-top:1px solid v
   .history{max-height:150px}
 }
 @media (max-width:460px){.schools{grid-template-columns:1fr}.topbar .brand{font-size:.92rem}}
+
+/* ===== 배치 다듬기: 홈 ===== */
+.wrap{max-width:1120px;padding:0 24px 80px}
+.topbar{padding:22px 0 0}
+.hero{padding:38px 0 2px}
+.hero h1,.q-text,.option,.hist-item,.test-card p{word-break:keep-all}
+.hero h1{font-size:clamp(2.5rem,5.4vw,3.7rem);margin:14px 0 14px}
+.hero p.lead{font-size:1.04rem;line-height:1.75}
+.test-grid{gap:18px;margin-top:34px}
+.test-card{border-radius:26px;padding:26px;box-shadow:0 10px 30px rgba(27,30,28,.07)}
+.test-card .visual{height:138px;border-radius:18px;margin-bottom:20px}
+.test-card p{line-height:1.7}
+.how{gap:16px;margin-top:18px}
+.how div{border-radius:20px;padding:22px}
+.panel{border-radius:28px}
+.btn{transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.btn.accent{box-shadow:0 10px 22px rgba(182,58,42,.22)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ===== 퀴즈 집중 화면: 퀴즈와 고른 기록만 ===== */
+body.quiz-mode .topbar,body.quiz-mode footer{display:none}
+body.quiz-mode .wrap{max-width:1240px;padding:20px 24px 40px}
+#quizView.panel{background:transparent;border:none;box-shadow:none;padding:0;margin:0;border-radius:0}
+.quiz-shell{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+
+/* 고른 기록 패널 — 크게, 읽기 쉽게 */
+.history-pane{position:sticky;top:20px;height:calc(100dvh - 40px);min-height:520px;
+  background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:24px;display:flex;flex-direction:column}
+.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.history-head h2{font-size:1.35rem;margin:0;line-height:1.3}
+.history-head p{margin:5px 0 0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.history-count{flex:none;background:var(--accent-soft);color:var(--accent);font-weight:900;
+  border-radius:999px;padding:5px 14px;font-size:.92rem;white-space:nowrap}
+.history{flex:1;min-height:0;max-height:none;overflow-y:auto;display:grid;gap:12px;
+  align-content:start;padding:2px;scrollbar-width:thin}
+.history-empty{font-size:1rem;line-height:1.7;padding:22px 20px;border-radius:18px;text-align:center}
+.hist-item{padding:17px 19px;border-radius:18px;gap:7px;width:100%}
+.hist-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+.hist-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hist-num{background:var(--indigo);color:#fff;font-weight:900;font-size:.8rem;
+  border-radius:999px;padding:2px 11px;letter-spacing:.05em}
+.hist-go{color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
+.hist-item:hover .hist-go{color:var(--accent)}
+.hist-item .hq{font-size:.93rem;line-height:1.55;color:var(--muted)}
+.hist-item .hq b{display:none}
+.hist-item .ha{font-size:1.07rem;line-height:1.55;font-weight:700}
+.hist-item.current{border-color:var(--accent);background:var(--accent-soft);cursor:default}
+.hist-item.current .hist-num{background:var(--accent)}
+.hist-item.current .hist-go{color:var(--accent)}
+
+/* 질문 패널 */
+.question-pane{background:var(--paper);border:1px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:clamp(26px,4vw,46px);
+  min-height:calc(100dvh - 40px);display:flex;flex-direction:column}
+.quiz-top{margin-bottom:16px}
+.quiz-top .test-name{background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:5px 15px;font-size:.94rem}
+.quiz-top .of{font-size:.95rem;font-weight:700}
+.quiz-top .quit-btn{border:1.5px solid var(--line);background:transparent;color:var(--muted);
+  border-radius:999px;padding:7px 16px;font-weight:700;min-height:40px}
+.quiz-top .quit-btn:hover{border-color:var(--accent);color:var(--accent)}
+.progress{height:10px;margin-bottom:34px}
+#qBody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 20px}
+.q-cat{font-size:.95rem;margin-bottom:10px}
+.q-text{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.42;margin-bottom:30px}
+.options{gap:14px}
+.option{padding:21px 22px;border-radius:19px;font-size:1.05rem;line-height:1.6;min-height:86px;align-items:center}
+.option .key{width:34px;height:34px;font-size:.95rem}
+.option.art{align-items:stretch;min-height:0}
+.quiz-nav{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.quiz-nav .link-btn{font-size:1rem;padding:10px 8px}
+
+@media (max-width:900px){
+  .wrap{padding:0 18px 64px}
+  body.quiz-mode .wrap{padding:14px 14px 40px}
+  .quiz-shell{grid-template-columns:1fr;gap:16px}
+  .question-pane{order:1;min-height:0;padding:24px 20px 20px;border-radius:24px}
+  .history-pane{order:2;position:static;height:auto;min-height:0;padding:22px 18px;border-radius:24px}
+  .history{overflow:visible;max-height:none}
+  .progress{margin-bottom:26px}
+  .q-text{margin-bottom:24px}
+  .option{min-height:72px;padding:18px}
+  .quiz-nav .hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -286,7 +372,7 @@ footer{margin-top:60px;color:var(--muted);font-size:.9rem;border-top:1px solid v
   <main id="homeView">
     <header class="hero">
       <span class="kicker">철학 · 성격 · 미감, 세 가지 분석지</span>
-      <h1>나는 어떤<br><em>결</em>을 가진<br>사람일까?</h1>
+      <h1>나는 어떤 <em>결</em>을 가진<br>사람일까?</h1>
       <p class="lead">깊게 생각할 필요 없어요. 친구와의 약속, 주말의 풍경, 마음에 드는 그림처럼 <b>일상의 장면</b>에서 고르면 됩니다. 분석지를 하나씩 마칠 때마다 오른쪽 위 <b>내 프로필</b>에 결과가 쌓이고, 세 가지를 다 모으면 “당신은 이런 취향과 성향을 가진 분입니다”로 종합해 드려요.</p>
     </header>
 
@@ -294,7 +380,7 @@ footer{margin-top:60px;color:var(--muted);font-size:.9rem;border-top:1px solid v
 
     <div class="how">
       <div><span class="num">01</span><b>일상처럼 고르기</b><span>어려운 문장 대신, 실제로 겪을 법한 장면과 말하듯 쓴 선지로 답합니다.</span></div>
-      <div><span class="num">02</span><b>고른 답 돌아보기</b><span>답할 때마다 위쪽에 내가 고른 질문과 선지가 쌓입니다. 위로 스크롤해 눌러보면 그 문제로 돌아가 바꿀 수 있어요.</span></div>
+      <div><span class="num">02</span><b>고른 답 돌아보기</b><span>퀴즈에 들어가면 다른 건 다 사라지고, 퀴즈와 내가 고른 기록만 크게 남습니다. 기록을 누르면 그 문제로 돌아가 바꿀 수 있어요.</span></div>
       <div><span class="num">03</span><b>프로필로 종합하기</b><span>철학·성격·미감 결과를 한 문장으로 묶어주고, 안 한 분석지가 있으면 어떤 걸 하면 더 정확해지는지 알려줍니다.</span></div>
     </div>
 
@@ -306,32 +392,40 @@ footer{margin-top:60px;color:var(--muted);font-size:.9rem;border-top:1px solid v
     <section class="panel" id="detailPanel" hidden></section>
   </main>
 
-  <!-- 퀴즈 -->
+  <!-- 퀴즈: 집중 화면 (퀴즈 + 고른 기록만) -->
   <section class="panel" id="quizView" hidden aria-live="polite">
-    <div class="quiz-top">
-      <span class="test-name" id="quizTestName"></span>
-      <span class="of" id="qOf"></span>
-    </div>
-    <div class="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
+    <div class="quiz-shell">
+      <aside class="history-pane" aria-label="내가 고른 답 기록">
+        <div class="history-head">
+          <div>
+            <h2 class="serif">내가 고른 답</h2>
+            <p>기록을 누르면 그 문제로 돌아가 답을 바꿀 수 있어요.</p>
+          </div>
+          <span class="history-count" id="historyCount">0개</span>
+        </div>
+        <div class="history" id="historyBox"></div>
+      </aside>
 
-    <div class="history-wrap">
-      <div class="history-label"><span>내가 고른 답</span><span>위로 스크롤 · 눌러서 돌아가기</span></div>
-      <div class="history" id="historyBox"></div>
-    </div>
+      <div class="question-pane">
+        <div class="quiz-top">
+          <span class="test-name" id="quizTestName"></span>
+          <span class="of" id="qOf"></span>
+          <button class="quit-btn" id="quitBtn" type="button">그만하기 ✕</button>
+        </div>
+        <div class="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
 
-    <div id="qBody">
-      <div class="q-cat" id="qCat"></div>
-      <h2 class="q-text serif" id="qText"></h2>
-      <div class="options" id="qOptions"></div>
-    </div>
+        <div id="qBody">
+          <div class="q-cat" id="qCat"></div>
+          <h2 class="q-text serif" id="qText"></h2>
+          <div class="options" id="qOptions"></div>
+        </div>
 
-    <div class="quiz-nav">
-      <button class="link-btn" id="backBtn" type="button">← 이전 질문</button>
-      <span class="hint" id="quizHint">고르면 다음 장면으로 넘어갑니다</span>
-      <span>
-        <button class="link-btn" id="nextBtn" type="button" hidden>다음 →</button>
-        <button class="link-btn" id="quitBtn" type="button">그만하기 ✕</button>
-      </span>
+        <div class="quiz-nav">
+          <button class="link-btn" id="backBtn" type="button">← 이전 질문</button>
+          <span class="hint" id="quizHint">고르면 다음 장면으로 넘어갑니다</span>
+          <button class="link-btn" id="nextBtn" type="button" hidden>다음 →</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1023,6 +1117,8 @@ var profileView=document.getElementById('profileView');
 function showView(v){
   homeView.hidden=v!=="home"; quizView.hidden=v!=="quiz";
   resultView.hidden=v!=="result"; profileView.hidden=v!=="profile";
+  /* 퀴즈 중에는 상단 브랜드·프로필·푸터를 숨기고 퀴즈와 기록만 남긴다 */
+  document.body.classList.toggle('quiz-mode',v==="quiz");
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function doneCount(){return TEST_ORDER.filter(function(k){return results[k]}).length}
@@ -1124,17 +1220,19 @@ function renderHistory(freshIdx){
   var box=document.getElementById('historyBox');
   var qs=questionsOf(quiz.test);
   var answered=[];
-  quiz.answers.forEach(function(a,i){ if(a>=0&&i!==quiz.current) answered.push(i); });
+  quiz.answers.forEach(function(a,i){ if(a>=0) answered.push(i); });
+  document.getElementById('historyCount').textContent=answered.length+' / '+qs.length+'개';
   if(!answered.length){
-    box.innerHTML='<div class="history-empty">'+(quiz.answers[quiz.current]>=0
-      ? '지금 보고 있는 문항이 첫 번째 답이에요. 다른 답을 고르면 여기에 쌓이고, 눌러서 언제든 돌아올 수 있습니다.'
-      : '아직 고른 답이 없어요. 아래 장면에서 하나를 고르면 여기에 차곡차곡 쌓입니다.')+'</div>';
+    box.innerHTML='<div class="history-empty">아직 고른 답이 없어요.<br>장면에서 하나를 고르면 여기에 크게 쌓이고,<br>눌러서 언제든 돌아가 바꿀 수 있습니다.</div>';
     return;
   }
   box.innerHTML=answered.map(function(i){
-    var a=quiz.answers[i];
-    return '<button class="hist-item'+(i===freshIdx?' fresh':'')+'" type="button" data-q="'+i+'">'+
-      '<span class="hq"><b>Q'+(i+1)+'</b>'+esc(qs[i].q)+'</span>'+
+    var a=quiz.answers[i], isCurrent=i===quiz.current;
+    return '<button class="hist-item'+(i===freshIdx?' fresh':'')+(isCurrent?' current':'')+'" type="button" data-q="'+i+'"'+
+      (isCurrent?' aria-current="true"':'')+'>'+
+      '<span class="hist-top"><span class="hist-num">Q'+(i+1)+'</span>'+
+      '<span class="hist-go">'+(isCurrent?'지금 보는 중':'돌아가서 바꾸기 →')+'</span></span>'+
+      '<span class="hq">'+esc(qs[i].q)+'</span>'+
       '<span class="ha">'+esc(qs[i].options[a].text)+'</span></button>';
   }).join('');
   box.querySelectorAll('.hist-item').forEach(function(el){
@@ -1208,7 +1306,7 @@ function jumpTo(i){
   if(quiz.advancing||i===quiz.current) return;
   quiz.current=i;
   renderQuestion("top"); /* 위에서 내려오는 애니메이션으로 그 문제로 복귀 */
-  quizView.scrollIntoView({behavior:'smooth',block:'start'});
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('backBtn').addEventListener('click',function(){
   if(quiz.current>0) jumpTo(quiz.current-1);
