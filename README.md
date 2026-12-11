@@ -58,10 +58,19 @@ https://hanbin9974.github.io/Find-My-philosophy-type/
 3. 인스타그램 피드 본문에는 링크를 클릭할 수 없으니, 복사한 링크는 프로필 bio에 붙여넣거나 스토리 링크 스티커로 추가하세요.
 4. **결과 텍스트 복사**를 하면 퀴즈 링크가 포함된 텍스트가 복사되니, 캡션에 그대로 붙여넣으면 됩니다.
 
+## 사이트 페이지
+
+- `schools.html` — 12개 학파 소개
+- `about.html` — 사이트 소개와 문의처
+- `privacy.html` — 개인정보 처리방침
+
 ## 파일 구조
 
 ```text
 Find-My-philosophy-type/
 ├── index.html   # 퀴즈 앱 전체 (단일 파일)
+├── schools.html # 12개 학파 소개
+├── about.html   # 사이트 소개
+├── privacy.html # 개인정보 처리방침
 └── README.md    # 이 파일 (사용 설명서)
 ```
